@@ -1,10 +1,58 @@
 {
 	"compiler": {
-		"version": "0.8.30+commit.73712a01"
+		"version": "0.8.31+commit.fd3a2265"
 	},
 	"language": "Solidity",
 	"output": {
 		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					}
+				],
+				"name": "allowance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "approve",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
 			{
 				"inputs": [
 					{
@@ -14,6 +62,19 @@
 					}
 				],
 				"name": "balanceOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalSupply",
 				"outputs": [
 					{
 						"internalType": "uint256",
@@ -91,9 +152,9 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"contracts/5_2000.sol": "IERC20"
+			"contracts/4_Ву.sol": "IERC20"
 		},
-		"evmVersion": "prague",
+		"evmVersion": "osaka",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
@@ -105,12 +166,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"contracts/5_2000.sol": {
-			"keccak256": "0x28a617074fd0b3d327db7e2b451b727fc685edc31f107cada7eb5b6dbca4a09a",
+		"contracts/4_Ву.sol": {
+			"keccak256": "0xe1771bf7244fa064fea7670d539c3f8fc21d3dc3afa88531b6b36fecd33abcf6",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://3107befe6bf2efbb149da0c5383e53876cb769af5321000cb9244de3609c2645",
-				"dweb:/ipfs/Qmbxz5saEtyiCq8z3Rx5c8aGaYTjF8eDHiz4xcsPhftxTy"
+				"bzz-raw://dda9f13f717c1e8458e684d5dc5e8b4c81a249f8f7594358744ef44963ac40a3",
+				"dweb:/ipfs/QmP7qkrgqTUTs5upTxL3DW7VJRJKiShCSfb9gtEMQEDjAE"
 			]
 		}
 	},

@@ -13,9 +13,9 @@ contract TokenVesting {
     struct Vesting {
         uint256 totalAmount;   // total tokens allocated
         uint256 released;      // already claimed tokens
-        uint64 start;          // vesting start time (unix)
-        uint64 duration;       // duration in seconds
-        bool initialized;      // is vesting created
+        uint64 start;          // vesting 
+        uint64 duration;       // duration 
+        bool initialized;      // is vesting
     }
 
     address public owner;
@@ -32,7 +32,7 @@ contract TokenVesting {
     }
 
     constructor(address _token) {
-        require(_token != address(0), "Token address zero");
+        require(_token != address(0), "Token AZ");
         owner = msg.sender;
         token = IERC20(_token);
     }

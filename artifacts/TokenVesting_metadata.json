@@ -1,6 +1,6 @@
 {
 	"compiler": {
-		"version": "0.8.30+commit.73712a01"
+		"version": "0.8.31+commit.fd3a2265"
 	},
 	"language": "Solidity",
 	"output": {
@@ -15,6 +15,25 @@
 				],
 				"stateMutability": "nonpayable",
 				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
 			},
 			{
 				"anonymous": false,
@@ -108,6 +127,25 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "beneficiary",
+						"type": "address"
+					}
+				],
+				"name": "releasableAmount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "release",
 				"outputs": [],
@@ -125,6 +163,32 @@
 					}
 				],
 				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalLocked",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "locked",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			},
 			{
@@ -192,33 +256,49 @@
 			}
 		],
 		"devdoc": {
+			"details": "Time-based linear vesting, claimable by beneficiary.",
 			"kind": "dev",
-			"methods": {},
-			"title": "Linear Token Vesting (Simple)",
+			"methods": {
+				"createVesting(address,uint256,uint64,uint64)": {
+					"params": {
+						"beneficiary": "Address that will receive vested tokens",
+						"duration": "Vesting duration in seconds",
+						"start": "Unix timestamp when vesting starts",
+						"totalAmount": "Total token amount to vest (must be pre-funded in this contract)"
+					}
+				}
+			},
+			"title": "Simple linear token vesting contract",
 			"version": 1
 		},
 		"userdoc": {
 			"kind": "user",
 			"methods": {
 				"createVesting(address,uint256,uint64,uint64)": {
-					"notice": "Create vesting schedule"
+					"notice": "Create or overwrite vesting for a beneficiary"
+				},
+				"releasableAmount(address)": {
+					"notice": "Returns how many tokens are currently releasable for a beneficiary"
 				},
 				"release()": {
-					"notice": "Claim vested tokens"
+					"notice": "Release available tokens for msg.sender"
+				},
+				"totalLocked()": {
+					"notice": "Total tokens locked for all vestings"
 				},
 				"vestedAmount(address,uint64)": {
-					"notice": "View vested tokens for beneficiary at any timestamp"
+					"notice": "View how many tokens are vested at a specific time"
 				}
 			},
-			"notice": "Owner sets vesting schedules, beneficiary claims vested tokens.",
+			"notice": "Owner can create a vesting schedule for any beneficiary.",
 			"version": 1
 		}
 	},
 	"settings": {
 		"compilationTarget": {
-			"contracts/5_2000.sol": "TokenVesting"
+			"contracts/4_Ву.sol": "TokenVesting"
 		},
-		"evmVersion": "prague",
+		"evmVersion": "osaka",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
@@ -230,12 +310,12 @@
 		"remappings": []
 	},
 	"sources": {
-		"contracts/5_2000.sol": {
-			"keccak256": "0x28a617074fd0b3d327db7e2b451b727fc685edc31f107cada7eb5b6dbca4a09a",
+		"contracts/4_Ву.sol": {
+			"keccak256": "0xe1771bf7244fa064fea7670d539c3f8fc21d3dc3afa88531b6b36fecd33abcf6",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://3107befe6bf2efbb149da0c5383e53876cb769af5321000cb9244de3609c2645",
-				"dweb:/ipfs/Qmbxz5saEtyiCq8z3Rx5c8aGaYTjF8eDHiz4xcsPhftxTy"
+				"bzz-raw://dda9f13f717c1e8458e684d5dc5e8b4c81a249f8f7594358744ef44963ac40a3",
+				"dweb:/ipfs/QmP7qkrgqTUTs5upTxL3DW7VJRJKiShCSfb9gtEMQEDjAE"
 			]
 		}
 	},
